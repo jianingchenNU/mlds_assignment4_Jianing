@@ -1,0 +1,199 @@
+{
+ "settings": {
+  "patience": 10,
+  "min_epochs": 50,
+  "max_epochs": 200
+ },
+ "quick": false,
+ "points": [
+  {
+   "B": 16,
+   "act": "relu",
+   "val_f1": 0.955325297032414,
+   "best_epoch": 55,
+   "stop_epoch": 65,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 32,
+   "act": "relu",
+   "val_f1": 0.9474531372303829,
+   "best_epoch": 60,
+   "stop_epoch": 62,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 64,
+   "act": "relu",
+   "val_f1": 0.9429792829841649,
+   "best_epoch": 88,
+   "stop_epoch": 97,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 128,
+   "act": "relu",
+   "val_f1": 0.9295221576613629,
+   "best_epoch": 107,
+   "stop_epoch": 112,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 256,
+   "act": "relu",
+   "val_f1": 0.9102585106160419,
+   "best_epoch": 103,
+   "stop_epoch": 103,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 512,
+   "act": "relu",
+   "val_f1": 0.9085263289939501,
+   "best_epoch": 183,
+   "stop_epoch": 186,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 1024,
+   "act": "relu",
+   "val_f1": 0.872570937953023,
+   "best_epoch": 139,
+   "stop_epoch": 142,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 16,
+   "act": "sigmoid",
+   "val_f1": 0.9411512400180438,
+   "best_epoch": 113,
+   "stop_epoch": 123,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 32,
+   "act": "sigmoid",
+   "val_f1": 0.901586533217175,
+   "best_epoch": 93,
+   "stop_epoch": 97,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 64,
+   "act": "sigmoid",
+   "val_f1": 0.8930199329901889,
+   "best_epoch": 76,
+   "stop_epoch": 86,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 128,
+   "act": "sigmoid",
+   "val_f1": 0.8920384823006298,
+   "best_epoch": 141,
+   "stop_epoch": 150,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 256,
+   "act": "sigmoid",
+   "val_f1": 0.8617400160255226,
+   "best_epoch": 129,
+   "stop_epoch": 129,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 512,
+   "act": "sigmoid",
+   "val_f1": 0.8499841278350153,
+   "best_epoch": 198,
+   "stop_epoch": 200,
+   "converged": false,
+   "diverged": false
+  },
+  {
+   "B": 1024,
+   "act": "sigmoid",
+   "val_f1": 0.7940176315333927,
+   "best_epoch": 198,
+   "stop_epoch": 200,
+   "converged": false,
+   "diverged": false
+  },
+  {
+   "B": 16,
+   "act": "tanh",
+   "val_f1": 0.9512750342866267,
+   "best_epoch": 57,
+   "stop_epoch": 62,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 32,
+   "act": "tanh",
+   "val_f1": 0.9472735872061392,
+   "best_epoch": 88,
+   "stop_epoch": 98,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 64,
+   "act": "tanh",
+   "val_f1": 0.9447247638234233,
+   "best_epoch": 148,
+   "stop_epoch": 158,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 128,
+   "act": "tanh",
+   "val_f1": 0.893876295969752,
+   "best_epoch": 54,
+   "stop_epoch": 56,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 256,
+   "act": "tanh",
+   "val_f1": 0.8845426772460717,
+   "best_epoch": 62,
+   "stop_epoch": 65,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 512,
+   "act": "tanh",
+   "val_f1": 0.8841287419568605,
+   "best_epoch": 117,
+   "stop_epoch": 118,
+   "converged": true,
+   "diverged": false
+  },
+  {
+   "B": 1024,
+   "act": "tanh",
+   "val_f1": 0.8724678451223735,
+   "best_epoch": 161,
+   "stop_epoch": 161,
+   "converged": true,
+   "diverged": false
+  }
+ ]
+}

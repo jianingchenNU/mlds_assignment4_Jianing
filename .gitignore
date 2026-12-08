@@ -1,0 +1,8 @@
+data/
+runs/
+*.pdf
+CLAUDE.md
+.claude/
+__pycache__/
+*.pyc
+!report/report.pdf

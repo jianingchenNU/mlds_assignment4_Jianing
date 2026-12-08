@@ -1,0 +1,6 @@
+torch
+numpy
+scikit-learn
+scipy
+matplotlib
+bayesian-optimization==3.4.0

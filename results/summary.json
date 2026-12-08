@@ -1,0 +1,191 @@
+{
+  "T5": {
+    "what": "reference grid 7 B x 3 activations with real training",
+    "prediction": "(a) best grid B <= 128 for every activation; (b) sigmoid lowest val F1 at B = 1024",
+    "measured": "(a) best grid B per act {'relu': 16, 'sigmoid': 16, 'tanh': 16} [all <= 128: True]; (b) lowest at B=1024: sigmoid (relu 0.8726, sigmoid 0.7940, tanh 0.8725); grid max 0.9553 at (16, relu); non-converged 2/21, diverged 0/21",
+    "pass": true,
+    "quick": false,
+    "settings": {
+      "patience": 10,
+      "min_epochs": 50,
+      "max_epochs": 200
+    }
+  },
+  "T1": {
+    "what": "roulette draws vs p_i, all-equal -> uniform; selection pressure raw vs window",
+    "prediction": "(a),(b) chi2 p > 0.01; (c) descriptive, no threshold",
+    "measured": "(a) chi2 p=0.102 (min expected count 10); (b) p window=0.322 raw=0.795; (c, no threshold) raw s min 1.018 median 1.035 max 1.096; window s min 1.175 median 1.413 max 2.477; mu/k min 4.000 median 12.000 max 12.000",
+    "pass": true,
+    "log": "runs/ga/log.jsonl",
+    "s_raw": [
+      1.095598044354917,
+      1.094701306794998,
+      1.0868859779873987,
+      1.0471150155736462,
+      1.0445286139978096,
+      1.0434273358272064,
+      1.0421077623100676,
+      1.0365592982280474,
+      1.0221683638711834,
+      1.0226500383084114,
+      1.0182806223017782,
+      1.0215116091581287,
+      1.0196313548575673,
+      1.030189430170265,
+      1.0335003848346154,
+      1.0282192277444928
+    ],
+    "s_window": [
+      1.1930290975113114,
+      1.1919773271716754,
+      1.1748519408945874,
+      1.3406527539606723,
+      1.3170730662757681,
+      1.3218209912044183,
+      1.4527822674976703,
+      1.3737140041348432,
+      1.6454720406479537,
+      1.5016626317212878,
+      1.3713334148327314,
+      1.4654893281964454,
+      1.7359752977787235,
+      2.4773679376731357,
+      2.2028252630766563,
+      1.8598425112849557
+    ],
+    "bound_mu_over_k": [
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      6.0,
+      12.0,
+      12.0,
+      6.0,
+      6.0,
+      4.0,
+      6.0,
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ]
+  },
+  "T2": {
+    "what": "children = parent prefix/suffix at cut; cuts uniform 1..10; population mu; lifetimes exactly mu/lam generations",
+    "prediction": "0 violations; chi2 p > 0.01",
+    "measured": "0 violations over 60 children, 16 gens (lifetime 3); cut chi2 p=0.647; decode: 1024 codes -> 1009 distinct B in [16, 1024], codes per B in [1, 2]",
+    "pass": true,
+    "log": "runs/ga/log.jsonl",
+    "violations": {}
+  },
+  "T3": {
+    "what": "GA (mu 12, lam 4, G 15, pc 0.9, pm 1/11) on f_syn, window vs raw",
+    "prediction": "(a) window mean gen15 > gen0 in >= 95% of seeds; (b) window last-gen best >= 0.95 f* in >= 75%; (c) window final pop mean > raw (seed average); random search reported",
+    "measured": "200 seeds; (a) window mean gen15 > gen0 in 99.5% (raw 99.0%); (b) window last-gen best >= 0.95 f* in 86.0% (raw 72.0%); (c) final pop mean window 0.7525 vs raw 0.6902; random search (72 draws) best >= 0.95 f* in 100.0%",
+    "pass": true,
+    "seeds": 200,
+    "quick": false
+  },
+  "T4": {
+    "what": "BO (init 5, iter 25, UCB kappa 2.576) on f_syn",
+    "prediction": "best >= 0.99 f* in >= 90% of seeds; duplicates and random-search rate reported",
+    "measured": "20 seeds; best >= 0.99 f* in 100%; best min 0.9700 median 0.9700; duplicates per run [2, 3, 2, 3, 3, 2, 0, 1, 2, 3, 2, 1, 2, 2, 1, 3, 2, 1, 3, 4]; random search (30 draws, analytic) 25.8% (per-draw 0.0099)",
+    "pass": true,
+    "seeds": 20,
+    "quick": false,
+    "duplicates": [
+      2,
+      3,
+      2,
+      3,
+      3,
+      2,
+      0,
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      2,
+      1,
+      3,
+      2,
+      1,
+      3,
+      4
+    ],
+    "best": [
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.9699570821347082,
+      0.97,
+      0.9699570821347082,
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.97,
+      0.97
+    ],
+    "random_search_rate": 0.2582976420667106
+  },
+  "T6": {
+    "what": "seed noise of the chosen configurations (seeds 1..5)",
+    "prediction": "(a) sigma < 0.01; (b) seed0 - mean(1..5) <= 2 sigma per choice; (c) GA, BO >= T5 grid max - 2 sigma; GA vs BO difference reported",
+    "measured": "(a) pooled sigma 0.0048 [<0.01: True]; (b) seed0 - mean(1..5): ga +0.0110, bo +0.0006 vs 2 sigma 0.0096 [False]; (c) ga 0.9248, bo 0.9117 vs grid max - 2 sigma 0.9457 [False]; GA - BO seed mean +0.0027 (<= 2 sigma)",
+    "pass": false,
+    "quick": false,
+    "settings": {
+      "patience": 10,
+      "min_epochs": 50,
+      "max_epochs": 200
+    },
+    "sigma": 0.004789768219316648
+  },
+  "T7": {
+    "what": "GP refit on all BO observations predicts the T5 grid",
+    "prediction": "Spearman rho >= 0.6; >= 70% of grid points inside GP mean +- 2 sd; kernel diagnostics reported, no threshold",
+    "measured": "30 observations, 21 grid points; Spearman rho nan [>=0.6: False]; inside mean +- 2 sd 62% [>=70%: False]; kernel WrappedKernel(length_scale=1.4, nu=2.5); length scale 1.402; corr(relu, sigmoid) 0.5190, corr(relu, tanh) 0.5190 at B=128",
+    "pass": false,
+    "quick": false,
+    "settings": {
+      "patience": 10,
+      "min_epochs": 50,
+      "max_epochs": 200
+    },
+    "length_scale": 1.4020491798038182,
+    "act_corr": {
+      "sigmoid": 0.5190047277148468,
+      "tanh": 0.5190047277148468
+    }
+  },
+  "T8": {
+    "what": "default stopping rule vs a long run",
+    "prediction": "|delta F1| <= 0.005 for every config with converged = True; non-converged configs listed with delta",
+    "measured": "4 configs; converged with |delta| > 0.005: ['(1024, relu) +0.0387', '(173, relu) +0.0255']; converged 3/4; not converged (listed): ['(1024, sigmoid) delta +0.0917']",
+    "pass": false,
+    "quick": false,
+    "settings": {
+      "patience": 10,
+      "min_epochs": 50,
+      "max_epochs": 200
+    },
+    "long": {
+      "patience": 50,
+      "min_epochs": 50,
+      "max_epochs": 1000
+    }
+  }
+}
