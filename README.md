@@ -101,21 +101,6 @@ call runs 200 epochs at 0.30 s per epoch. Cache hits make both smaller.
 | t1, t2, t3, t7, plots | seconds | seconds |
 | t4_bo_synthetic.py (20 BO runs; quick 5 runs took 11 s) | about 45 s | about 45 s |
 
-## Clean smoke outputs
-
-Run this before the full run. It removes all generated results and runs but keeps `runs/split.npz` and
-`data/`.
-
-PowerShell:
-```
-Remove-Item -Force results\selected.json, results\bo_progress.txt, results\summary.json, results\t5_grid.json -ErrorAction Ignore; Remove-Item -Force results\*.png, results\*.md; Remove-Item -Recurse -Force runs\ga, runs\bo, runs\cache.jsonl -ErrorAction Ignore
-```
-
-bash:
-```
-rm -f results/selected.json results/bo_progress.txt results/summary.json results/t5_grid.json results/*.png results/*.md && rm -rf runs/ga runs/bo runs/cache.jsonl
-```
-
 ## Layout
 
 ```
