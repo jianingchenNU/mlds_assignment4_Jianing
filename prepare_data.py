@@ -13,7 +13,7 @@ from pathlib import Path
 
 if not sys.flags.isolated:
     sys.exit("run with python -I")
-# -I drops user site-packages; numpy lives there on the student laptop. Add only that dir.
+# -I drops user site-packages; numpy lives there on a Windows laptop. Add only that dir.
 site.addsitedir(site.getusersitepackages())
 
 import numpy as np  # noqa: E402

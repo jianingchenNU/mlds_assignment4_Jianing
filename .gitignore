@@ -6,3 +6,4 @@ CLAUDE.md
 __pycache__/
 *.pyc
 !report/report.pdf
+report/report.html

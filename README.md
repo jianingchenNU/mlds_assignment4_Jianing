@@ -4,6 +4,14 @@ Tunes the mini-batch size B in [16, 1024] and the hidden activation (relu, sigmo
 784-128-10 MLP trained with plain SGD on the digits of a Federated EMNIST subset. The objective is
 validation macro-F1 at convergence. Part 1 uses a hand-written GA, Part 2 uses `bayesian-optimization`.
 
+| method | B | act | val F1 (search) | val F1 (seeds 1-5) | test F1 | unique trainings |
+|---|---|---|---|---|---|---|
+| GA | 173 | relu | 0.9248 | 0.9139 | 0.9435 | 50 |
+| BO | 224 | relu | 0.9117 | 0.9112 | 0.9324 | 30 |
+| grid reference (T5) | 16 | relu | 0.9553 | 0.9565 | n/a | n/a |
+
+Tests: T1-T5 pass; T6, T7, T8 fail with the reasons given in report/report.pdf.
+
 ## Install
 
 Python 3.13 (Windows or Linux), CPU only.
@@ -76,7 +84,7 @@ not evidence.
 
 ## Expected runtimes
 
-Measured from smoke runs only (3 epochs, CPU, the student laptop): about 0.22-0.30 s per epoch at B = 16
+Measured from smoke runs only (3 epochs, CPU, a Windows laptop): about 0.22-0.30 s per epoch at B = 16
 and 0.02 s per epoch at B = 1024. The first call in a process is slower (0.47-0.57 s per epoch at B = 16).
 Each full black-box call trains for 50 to 200 epochs, so only bounds can be given before the full run.
 The lower bound assumes every call stops at epoch 50 at 0.02 s per epoch. The upper bound assumes every
